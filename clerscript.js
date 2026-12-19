@@ -464,7 +464,7 @@ Welcome back, <b>Mori</b>.`,
     id: 23,
     text: `Four adults are sitting at a table. Upon closer inspection, they are all asleep.
     <br><br>
-    One of the kids splits of from the group and comes towards you.<br>
+    One of the kids splits off from the group and comes towards you.<br>
     "They are night shifters", they say to you, "there was a leak in a water main last night and they had it patched up within an hour."<br>
     Impressed by their skill and dedication, you leave them to rest.`,
     options: [
@@ -482,7 +482,7 @@ Welcome back, <b>Mori</b>.`,
     id: 24,
     text: `Four adults are sitting at a table. Upon closer inspection, they are all asleep.
     <br><br>
-    One of the kids splits of from the group and comes towards you.<br>
+    One of the kids splits off from the group and comes towards you.<br>
     "They are night shifters", they say to you, "there was a leak in a water main last night and they had it patched up within an hour."<br>
     Impressed by their skill and dedication, you leave them to rest.`,
     options: [
