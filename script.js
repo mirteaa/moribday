@@ -199,10 +199,11 @@ mailOpen.focus();
 document.addEventListener('click', (event) => {
   const opener = event.target.closest('[data-open]');
   if (opener) {
-    if (opener.dataset.browserUrl) {
+    if (opener.dataset.open === 'browser-window') {
       const frame = document.querySelector('#browser-window iframe');
-      frame.dataset.pendingUrl = opener.dataset.browserUrl;
-      frame.dataset.pendingTitle = opener.dataset.browserTitle || 'Safari';
+      const isDesktopLink = Boolean(opener.closest('.desktop-icons') && opener.dataset.browserUrl);
+      frame.dataset.pendingUrl = isDesktopLink ? opener.dataset.browserUrl : defaultBrowserUrl;
+      frame.dataset.pendingTitle = isDesktopLink ? (opener.dataset.browserTitle || 'Safari') : defaultBrowserTitle;
     }
     openWindow(opener.dataset.open);
     if (opener.dataset.settingsPane) openSettingsPane(opener.dataset.settingsPane);
