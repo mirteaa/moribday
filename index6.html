@@ -2706,6 +2706,50 @@
           <audio id="sgAudio8" src="./maev.m4a" preload="metadata"></audio>
         </div>
       </div>
+
+      <div class="sg-chat">
+        <div class="sg-pfp"><img src="./holly.jpg" alt="Irisia (Holly) pfp"></div>
+        <div class="sg-bubble">
+          <div class="sg-name">Irisia (Holly) 🏳️‍⚧️🌈</div>
+          <div class="sg-download" id="sgDownload9">Downloading voice message…</div>
+          <div class="sg-voice">
+            <button class="sg-play is-download" id="sgPlayBtn9" type="button" aria-label="Download voice message">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 19h14"/></svg>
+            </button>
+            <div class="sg-voice-mid">
+              <div class="sg-bars" id="sgBars9" aria-label="Voice message waveform"></div>
+              <div class="sg-voice-meta">
+                <span id="sgCurrent9">0:00</span>
+                <span id="sgDuration9">0:00</span>
+              </div>
+            </div>
+          </div>
+          <div class="sg-meta">10:52</div>
+          <audio id="sgAudio9" src="./holly.aac" preload="metadata"></audio>
+        </div>
+      </div>
+
+      <div class="sg-chat">
+        <div class="sg-pfp"><img src="./kira.jpg" alt="Kira Weiss pfp"></div>
+        <div class="sg-bubble">
+          <div class="sg-name">Kira Weiss</div>
+          <div class="sg-download" id="sgDownload10">Downloading voice message…</div>
+          <div class="sg-voice">
+            <button class="sg-play is-download" id="sgPlayBtn10" type="button" aria-label="Download voice message">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 19h14"/></svg>
+            </button>
+            <div class="sg-voice-mid">
+              <div class="sg-bars" id="sgBars10" aria-label="Voice message waveform"></div>
+              <div class="sg-voice-meta">
+                <span id="sgCurrent10">0:00</span>
+                <span id="sgDuration10">0:00</span>
+              </div>
+            </div>
+          </div>
+          <div class="sg-meta">10:56</div>
+          <audio id="sgAudio10" src="./kira.aac" preload="metadata"></audio>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -3240,6 +3284,16 @@
         audioId: 'sgAudio8', btnId: 'sgPlayBtn8', barsId: 'sgBars8',
         currentId: 'sgCurrent8', durationId: 'sgDuration8', downloadId: 'sgDownload8',
         pattern: [6,8,12,16,10,8,14,20,24,18,12,10,16,22,28,20,14,10,18,24,30,22,16,12,10,14,20,26,18,12,8,14,18,24,16,10,8,12,18,22,16,10,8,12,16,20,14,10,8,10,14,18,12,8,6,10,14,16,12,8,6,10,12,10,8,6,8,10,12,8,6,4]
+      });
+      setupVoiceMessage({
+        audioId: 'sgAudio9', btnId: 'sgPlayBtn9', barsId: 'sgBars9',
+        currentId: 'sgCurrent9', durationId: 'sgDuration9', downloadId: 'sgDownload9',
+        pattern: [8,12,16,10,14,20,26,18,12,10,16,22,28,20,14,10,18,24,30,22,16,12,10,16,20,26,18,12,8,14,20,24,18,12,10,8,14,18,22,16,10,8,12,16,20,14,10,8,10,14,18,12,8,6,10,14,16,12,8,6,10,12,14,10,8,6,8,10,12,8,6,4]
+      });
+      setupVoiceMessage({
+        audioId: 'sgAudio10', btnId: 'sgPlayBtn10', barsId: 'sgBars10',
+        currentId: 'sgCurrent10', durationId: 'sgDuration10', downloadId: 'sgDownload10',
+        pattern: [6,10,14,18,12,8,16,22,28,20,14,10,18,24,30,22,16,12,10,14,20,26,18,12,8,14,20,24,18,12,10,8,12,18,22,16,10,8,12,16,20,14,10,8,10,14,18,12,8,6,10,14,16,12,8,10,14,16,12,8,6,10,12,10,8,6,8,10,8,6]
       });
 
       function openSignal() {
