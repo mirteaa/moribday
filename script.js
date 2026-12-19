@@ -19,6 +19,9 @@ let systemVolumeLevel = 0.65;
 let systemMuted = false;
 let selectedAlertSound = 'sosumi';
 const soundCache = {};
+const defaultBrowserUrl = 'https://web.archive.org/web/20131006085304/https://osu.ppy.sh/';
+const defaultBrowserTitle = 'osu! — 2013 archive';
+const defaultBrowserAddress = 'web.archive.org / osu.ppy.sh / October 2013';
 
 function playSound(name, scale = 1) {
   if (systemMuted || systemVolumeLevel === 0) return;
@@ -140,6 +143,17 @@ function openWindow(id) {
   }
   const windowElement = document.getElementById(id);
   if (!windowElement) return;
+  if (id === 'browser-window') {
+    const frame = windowElement.querySelector('iframe');
+    const url = frame.dataset.pendingUrl || defaultBrowserUrl;
+    const title = frame.dataset.pendingTitle || defaultBrowserTitle;
+    if (frame.getAttribute('src') !== url) frame.src = url;
+    document.querySelector('#browser-title').textContent = title;
+    document.querySelector('#browser-window .address-bar').textContent = frame.dataset.pendingUrl
+      ? frame.dataset.pendingUrl.replace(/^https?:\/\//, '') : defaultBrowserAddress;
+    delete frame.dataset.pendingUrl;
+    delete frame.dataset.pendingTitle;
+  }
   playSound('pop', 0.35);
   if (id === 'settings-window') openSettingsPane(null);
   if (id === 'about-window') {
@@ -185,6 +199,11 @@ mailOpen.focus();
 document.addEventListener('click', (event) => {
   const opener = event.target.closest('[data-open]');
   if (opener) {
+    if (opener.dataset.browserUrl) {
+      const frame = document.querySelector('#browser-window iframe');
+      frame.dataset.pendingUrl = opener.dataset.browserUrl;
+      frame.dataset.pendingTitle = opener.dataset.browserTitle || 'Safari';
+    }
     openWindow(opener.dataset.open);
     if (opener.dataset.settingsPane) openSettingsPane(opener.dataset.settingsPane);
   }
